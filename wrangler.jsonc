@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "workerd-container-sidecar-tproxy-repro",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "containers": [
+    {
+      "name": "egress-repro",
+      "class_name": "EgressReproContainer",
+      "image": "./Dockerfile",
+      "instance_type": "standard-1",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "EgressReproContainer",
+        "name": "EGRESS_REPRO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["EgressReproContainer"]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "workerd-container-sidecar-tproxy-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "inspect:sidecar": "bash scripts/inspect-sidecar.sh"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "0.3.4"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.39.0",
+    "@cloudflare/workers-types": "^4.20260601.1",
+    "typescript": "5.8.3",
+    "vite": "6.4.1",
+    "wrangler": "4.95.0"
+  }
+}
